@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Εργαλείο Μεταγλωττιστών</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header><h1>⚙️ Εργαλείο Μεταγλωττιστών</h1><span class="mut">λεκτική, συντακτική, ενδιάμεσος και τελικός κώδικας</span></header>
+<nav id="tabs"></nav>
+<main>
+
+<section class="panel" id="t-tut" data-title="📘 Οδηγός λύσης">
+  <div class="row"><b>Θέμα:</b><select id="tutSel"></select></div>
+  <div class="row"><button class="b s" data-action="tutPrev">◀ Προηγούμενο</button><button class="b" data-action="tutNext">Επόμενο βήμα ▶</button><span class="mut" id="tutPos"></span><button class="b s" data-action="tutTry">🛠 Δοκίμασέ το στο εργαλείο</button></div>
+  <div id="tutOut"></div>
+</section>
+
+<section class="panel" id="t-re" data-title="Κανονικές εκφράσεις">
+  <div class="row"><b>Παράδειγμα:</b><select id="rePreset"></select></div>
+  <textarea id="reText" rows="5" spellcheck="false"></textarea>
+  <p class="hint">Σύνταξη Flex: <code>[a-z]</code> κλάση, <code>*</code> <code>+</code> <code>?</code> <code>|</code> <code>()</code> <code>{2,3}</code>, <code>"κείμενο"</code> κυριολεκτικά, <code>{όνομα}</code> κανονικός ορισμός. Μία γραμμή <code>όνομα = έκφραση</code> ανά ορισμό· η τελευταία γραμμή είναι η ζητούμενη. Τα κενά αγνοούνται.</p>
+  <div class="two">
+    <div><b>Πρέπει να γίνονται δεκτές</b> (μία ανά γραμμή)<textarea id="reYes" rows="7" spellcheck="false"></textarea></div>
+    <div><b>Πρέπει να απορρίπτονται</b><textarea id="reNo" rows="7" spellcheck="false"></textarea></div>
+  </div>
+  <div class="row"><button class="b" data-action="reTest">Έλεγχος</button></div>
+  <div id="reOut"></div>
+</section>
+
+<section class="panel" id="t-gr" data-title="Γραμματική & LL(1)">
+  <div class="row"><b>Παράδειγμα:</b><select id="grPreset"></select></div>
+  <textarea id="grText" class="gsync" rows="8" spellcheck="false"></textarea>
+  <p class="hint">Μορφή: <code>E ::= E "+" T | T</code>. Τα τερματικά σε εισαγωγικά, το κενό ως <code>ε</code>. Το πρώτο αριστερό μέλος είναι το αρχικό σύμβολο. Η γραμματική είναι κοινή με τις καρτέλες «Δένδρα» και «SLR».</p>
+  <div class="row modes">
+    <button class="b" data-action="ffShow">FIRST / FOLLOW</button>
+    <button class="b" data-action="llShow">Πίνακας LL(1)</button>
+    <button class="b" data-action="fixShow">Μετατροπή σε LL(1)</button>
+    <button class="b" data-action="rdShow">Αναδρομική κατάβαση</button>
+  </div>
+  <div class="row"><b>Συμβολοσειρά:</b><input type="text" id="llWord"><button class="b s" data-action="llRun">Ανάλυση LL(1)</button></div>
+  <div id="grOut"></div>
+</section>
+
+<section class="panel" id="t-tree" data-title="Δένδρα & προτεραιότητα">
+  <h3>Συντακτικό δένδρο / διφορούμενη γραμματική</h3>
+  <textarea class="gsync" rows="7" spellcheck="false"></textarea>
+  <div class="row"><b>Συμβολοσειρά:</b><input type="text" id="treeWord"><button class="b" data-action="treeShow">Δένδρα</button></div>
+  <div id="treeOut"></div>
+  <div class="blk">
+    <h3>Γραμματική χωρίς αμφισημία από προτεραιότητες</h3>
+    <p class="hint">Μία γραμμή ανά επίπεδο, από τη <b>μικρότερη</b> προς τη <b>μεγαλύτερη</b> προτεραιότητα: <code>left : + -</code>, <code>right : ^</code>, <code>prefix : !</code>.</p>
+    <textarea id="opSpec" rows="4" spellcheck="false">left : + -
+left : * /
+right : ^</textarea>
+    <div class="row"><b>Άτομα:</b><input type="text" id="opAtoms" value="id num"><button class="b" data-action="opMake">Φτιάξε τη γραμματική</button></div>
+    <div id="opOut"></div>
+  </div>
+</section>
+
+<section class="panel" id="t-lr" data-title="SLR">
+  <textarea class="gsync" rows="7" spellcheck="false"></textarea>
+  <p class="hint">Οι κανόνες αριθμούνται με τη σειρά που γράφονται, από το 1. Ο κανόνας 0 είναι ο επαυξημένος <code>S' → S</code>.</p>
+  <div class="row"><button class="b" data-action="slrShow">Σύνολα στοιχείων & πίνακας</button></div>
+  <div id="slrOut"></div>
+  <div class="blk">
+    <h3>Ανάλυση συμβολοσειράς βήμα-βήμα</h3>
+    <p class="hint">Άφησε τον πίνακα κενό για να χρησιμοποιηθεί ο SLR πίνακας της γραμματικής, ή γράψε εκείνον που δίνει το θέμα: 1η γραμμή τα σύμβολα, μετά μία γραμμή ανά κατάσταση (<code>0 s2 . . 1</code>), με <code>.</code> για κενό κελί.</p>
+    <textarea id="lrTable" rows="5" spellcheck="false"></textarea>
+    <div class="row"><b>Συμβολοσειρά:</b><input type="text" id="lrWord"><button class="b" data-action="lrRun">Ανάλυση</button></div>
+    <div id="lrOut"></div>
+  </div>
+</section>
+
+<section class="panel" id="t-ir" data-title="Ενδιάμεσος κώδικας">
+  <div class="row"><b>Παράδειγμα:</b><select id="irPreset"></select></div>
+  <textarea id="irText" rows="8" spellcheck="false"></textarea>
+  <p class="hint">Δηλώσεις <code>int long float double</code> (πίνακας: <code>float a[];</code>), αναθέσεις, <code>if/else</code>, <code>while</code>, συνθήκες με <code>&& || !</code>, και <code>x = select(E, (E1,V1), (E2,V2), V3);</code>. Σταθερές long: <code>5L</code>.</p>
+  <div class="row"><b>Πρώτη τετράδα:</b><input type="text" id="irStart" value="100" style="min-width:60px;width:70px"><label><input type="checkbox" id="irFewer"> λιγότερα άλματα στο select</label><button class="b" data-action="irRun">Παραγωγή τετράδων</button></div>
+  <div id="irOut"></div>
+</section>
+
+<section class="panel" id="t-jvm" data-title="JVM">
+  <div class="row"><b>Παράδειγμα:</b><select id="jvmPreset"></select></div>
+  <div class="row"><b>Θέσεις μεταβλητών:</b><input type="text" id="jvmNames" placeholder="0 a, 1 b" style="width:min(420px,100%)"></div>
+  <textarea id="jvmText" rows="9" spellcheck="false"></textarea>
+  <div class="row"><button class="b" data-action="jvmRun">Εκτέλεση στοίβας</button></div>
+  <div id="jvmOut"></div>
+</section>
+
+<section class="panel" id="t-quiz" data-title="Κάρτες θεωρίας">
+  <div class="row"><button class="b s" data-action="qShuffle">Ανακάτεμα</button><button class="b s" data-action="qReset">Μηδενισμός</button><label><input type="checkbox" id="qOnlyUnk"> μόνο όσες δεν ξέρω</label><span class="mut" id="qStat"></span></div>
+  <div class="card" id="qCard"></div>
+</section>
+</main>
+<footer class="mut" style="padding:0 20px 20px">Εκπαιδευτικό εργαλείο ανοικτού κώδικα (άδεια MIT). Δεν περιέχει υλικό μαθημάτων. Οι συμβάσεις του μαθήματός σου μπορεί να διαφέρουν: έλεγξε πάντα τα αποτελέσματα.</footer>
+<script src="src/engine.js"></script>
+<script src="src/codegen.js"></script>
+<script src="src/data.js"></script>
+<script src="src/tutorial.js"></script>
+<script src="src/ui.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "compilers-toolkit",
+  "version": "1.0.0",
+  "description": "Study toolkit for a compilers course",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "start": "node scripts/serve.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
