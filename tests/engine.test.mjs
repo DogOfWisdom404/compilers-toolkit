@@ -113,3 +113,22 @@ test('JVM: ανακατασκευή κώδικα και τύπων', () => {
   assert.deepEqual(r.locals.map(l => l.type), ['int[]', 'int', 'float']);
   assert.throws(() => CG.runJvm('iadd'));
 });
+
+test('animations: καρέ για κάθε βήμα του οδηγού, με έγκυρους κόμβους και ακμές', async () => {
+  const { createRequire } = await import('node:module');
+  const { readFileSync } = await import('node:fs');
+  const require = createRequire(import.meta.url);
+  const SCENES = require('../src/scenes.js');
+  const src = readFileSync(new URL('../src/tutorial.js', import.meta.url), 'utf8');
+  const tutorials = new Function(src + '\nreturn TUTORIALS;')();
+  assert.equal(SCENES.length, tutorials.length);
+  SCENES.forEach((topic, i) => {
+    assert.equal(topic.length, tutorials[i].steps.length, `θέμα ${i + 1}`);
+    topic.flat().forEach(f => {
+      const ids = f.nodes.map(n => n.id);
+      assert.equal(new Set(ids).size, ids.length, `διπλό id: ${f.cap}`);
+      f.nodes.forEach(n => assert.ok([n.x, n.y, n.z].every(Number.isFinite), f.cap));
+      f.edges.forEach(([a, b]) => assert.ok(ids.includes(a) && ids.includes(b), `${f.cap}: ${a}>${b}`));
+    });
+  });
+});

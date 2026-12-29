@@ -40,3 +40,10 @@ mark{background:var(--hl);color:inherit;padding:0 2px;border-radius:3px}
 .modes button.b{background:transparent;color:var(--acc);border:1px solid var(--acc)}
 .modes button.b.act{background:var(--acc);color:#fff}
 button:disabled{opacity:.4;cursor:default}
+
+#stage{margin:10px 0}
+#stageView{height:380px;border:1px solid var(--line);border-radius:8px;background:radial-gradient(circle at 50% 30%,var(--accbg),var(--bg));overflow:hidden;cursor:grab;touch-action:pan-y}
+#stageView canvas{display:block;width:100%;height:100%}
+#stageView.off{height:auto;padding:12px;color:var(--mut);cursor:default}
+#stageCap{font-weight:600;text-align:center;min-height:1.5em;margin-top:6px}
+@media(max-width:800px){#stageView{height:280px}}

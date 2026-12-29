@@ -150,6 +150,7 @@ let tutT = 0, tutK = 0;
 function tutRender() {
   const steps = TUTORIALS[tutT].steps, [title, body] = steps[tutK];
   show('tutOut', () => `<div class="blk"><h3>${title}</h3>${typeof body === 'function' ? body() : body}</div>`);
+  Stage.load(SCENES[tutT][tutK]);
   $('#tutPos').textContent = `βήμα ${tutK + 1} / ${steps.length}`;
   $('[data-action=tutPrev]').disabled = tutK === 0;
   $('[data-action=tutNext]').disabled = tutK === steps.length - 1;
@@ -167,7 +168,7 @@ function tutTry() {
 }
 
 /* ----- Εκκίνηση ----- */
-const ACTIONS = { tutPrev, tutNext, tutTry, reTest, ffShow, llShow, fixShow, rdShow, llRun, treeShow, opMake, opUse, slrShow, lrRun, irRun, jvmRun, qShuffle, qReset, qShow, qKnow, qUnknow };
+const ACTIONS = { tutPrev, tutNext, tutTry, stagePrev: () => Stage.prev(), stageNext: () => Stage.next(), stagePlay: () => Stage.play(), reTest, ffShow, llShow, fixShow, rdShow, llRun, treeShow, opMake, opUse, slrShow, lrRun, irRun, jvmRun, qShuffle, qReset, qShow, qKnow, qUnknow };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-action]');
   if (!b || !ACTIONS[b.dataset.action]) return;

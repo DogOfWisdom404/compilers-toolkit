@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Εργαλείο Μεταγλωττιστών</title>
 <link rel="stylesheet" href="src/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+} }
+</script>
 </head>
 <body>
 <header><h1>⚙️ Εργαλείο Μεταγλωττιστών</h1><span class="mut">λεκτική, συντακτική, ενδιάμεσος και τελικός κώδικας</span></header>
@@ -14,6 +20,11 @@
 <section class="panel" id="t-tut" data-title="📘 Οδηγός λύσης">
   <div class="row"><b>Θέμα:</b><select id="tutSel"></select></div>
   <div class="row"><button class="b s" data-action="tutPrev">◀ Προηγούμενο</button><button class="b" data-action="tutNext">Επόμενο βήμα ▶</button><span class="mut" id="tutPos"></span><button class="b s" data-action="tutTry">🛠 Δοκίμασέ το στο εργαλείο</button></div>
+  <div id="stage">
+    <div id="stageView" role="img" aria-label="Animation του βήματος" title="Σύρε για περιστροφή · διπλό κλικ για επαναφορά"></div>
+    <div id="stageCap" aria-live="polite"></div>
+    <div class="row"><button class="b s" data-action="stagePrev">◀ Καρέ</button><button class="b" id="stagePlayBtn" data-action="stagePlay">▶ Παίξε</button><button class="b s" data-action="stageNext">Καρέ ▶</button><span class="mut" id="stagePos"></span><span class="hint">Σύρε τη σκηνή για περιστροφή.</span></div>
+  </div>
   <div id="tutOut"></div>
 </section>
 
@@ -99,6 +110,8 @@ right : ^</textarea>
 <script src="src/codegen.js"></script>
 <script src="src/data.js"></script>
 <script src="src/tutorial.js"></script>
+<script src="src/scenes.js"></script>
+<script src="src/stage.js"></script>
 <script src="src/ui.js"></script>
 </body>
 </html>
